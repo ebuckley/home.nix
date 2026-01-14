@@ -130,14 +130,14 @@ in
     lf.enable = true;
   };
 
-  # services.colima = {
-  #   enable = false;
+   services.colima = {
+    enable = false;
 
-  #   config = {
-  #     cpu = 4;
-  #     memory = 4;
-  #   };
-  # };
+    config = {
+      cpu = 4;
+      memory = 16;
+    };
+  };
 
   tools = {
     aws.enable = true;
