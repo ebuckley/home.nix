@@ -29,7 +29,7 @@ in {
 
     goToolchain = mkOption {
       type = types.str;
-      default = "local"; # prevent auto-downloads; use Nix-provided toolchain
+      default = "auto"; # allow Go to auto-download newer toolchains when needed
       description = "Value for GOTOOLCHAIN environment variable (e.g., 'local', 'auto')";
     };
   };
