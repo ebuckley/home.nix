@@ -52,5 +52,7 @@
     libmediainfo
 
     yt-dlp
+
+    bun # JavaScript runtime & package manager
   ];
 }
