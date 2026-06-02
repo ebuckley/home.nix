@@ -15,16 +15,6 @@ in
 
   # Add Nix registry entries
   nix.registry = {
-    ep = {
-      from = {
-        type = "indirect";
-        id = "ep";
-      };
-      to = {
-        type = "git";
-        url = "ssh://git@github.com/educationperfect/ep-nix";
-      };
-    };
   };
 
   imports = [    
@@ -51,8 +41,6 @@ in
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home = {
-    wallpaper.file = ./config/wallpaper/drwho-best.jpeg;
-
     sessionVariables = {
       EDITOR = "vim";
     };
@@ -63,9 +51,6 @@ in
     keyboard = {
       enableKeyMapping = true;
       remapCapsLockToControl = true;
-    };
-    sessionVariables = {
-      EP_NUGET_SOURCE_URL = "https://nuget.pkg.github.com/EducationPerfect/index.json";
     };
   };
 
@@ -81,7 +66,7 @@ in
   programs = {
     lazygit.enable = true;
     bat.enable = true;
-    navi.enable = true;
+    navi.enable = false;
     jq.enable = true;
     htop.enable = true;
     bottom.enable = true;
@@ -102,7 +87,7 @@ in
     };
 
     yazi = {
-      enable = true;
+      enable = false;
       enableZshIntegration = true;
       enableBashIntegration = true;
       enableNushellIntegration = true;
@@ -140,8 +125,8 @@ in
   };
 
   tools = {
-    aws.enable = true;
-    dotnet.enable = true;
+    aws.enable = false;
+    dotnet.enable = false;
     skim.enable = true;
 
     # Comparable to jq / yq, but supports JSON, YAML, TOML, XML and CSV with zero runtime dependencies.
@@ -214,7 +199,7 @@ in
   };
 
   programs.nushell = {
-    enable = true;
+    enable = false;
     plugins = with pkgs.nushellPlugins; [
       hcl
       query

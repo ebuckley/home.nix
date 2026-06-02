@@ -36,19 +36,19 @@
     
     # User configuration - define your user details here
     user = {
-      name        = "ersin";
+      name        = "ersinbuckley";
       fullName    = "Ersin Buckley";
-      email       = "ersin.buckley@educationperfect.com";  # Replace with your actual email
+      email       = "ersin@madecurious";  # Replace with your actual email
       home        = "/Users/ersin";
       shell       = "zsh";
-      hostname    = "EP-FRQL7G176X";  # System hostname for nix-darwin
+      hostname    = "Ersins-MacBook-Pro.local";  # System hostname for nix-darwin
       
       # Git-specific configurations
       githubUser  = "ebuckley";
       gitWorkspaces = {
-        "src/ep" = {
+        "src/mws" = {
           user = {
-            email = "ersin.buckley@educationperfect.com";
+            email = "ersin@madecurious.com";
             name = "Ersin Buckley";
           };
           core = { autocrlf = "input"; };

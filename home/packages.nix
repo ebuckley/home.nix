@@ -7,7 +7,7 @@
 
   home.packages = with pkgs; [
     devenv
-    nufmt # Nushell formatter
+    # nufmt # Nushell formatter
 
     tree
 
@@ -15,14 +15,14 @@
 
     delta # diff stuff, https://github.com/dandavison/delta
     difftastic # A structural diff that understands syntax.
-    diff-so-fancy # better diff
+    # diff-so-fancy # better diff
 
     aria2 # multiprotocol downloader: HTTP/HTTPS/FTP/SFTP/BitTorrent/Metalink
     curl
     wget
     # curlie
     # httpie # HTTP requests tool, Python
-    xh # Friendly and fast tool for sending HTTP requests, written in Rust
+    # xh # Friendly and fast tool for sending HTTP requests, written in Rust
 
     docker
     docker-credential-helpers
@@ -54,5 +54,7 @@
     yt-dlp
 
     bun # JavaScript runtime & package manager
+
+    awscli2
   ];
 }
