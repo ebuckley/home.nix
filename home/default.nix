@@ -58,6 +58,7 @@ in
 
   home.file.".config/git/ignore-mws".text = ''
     .envrc
+    .direnv
   '';
 
   home.packages = with pkgs; [
@@ -236,7 +237,7 @@ in
 
     shellAliases = {
       whereis = "function _whereis() { which \"$1\" | xargs realpath; }; _whereis";
-      mws-ca-login = "npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm --repo mws";
+      mws-ca-login = "npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn";
     };
 
     oh-my-zsh = {

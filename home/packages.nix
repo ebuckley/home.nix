@@ -54,6 +54,7 @@
     yt-dlp
 
     bun # JavaScript runtime & package manager
+    corepack
 
     awscli2
 
