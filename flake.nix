@@ -41,7 +41,7 @@
       email       = "ersin@madecurious";  # Replace with your actual email
       home        = "/Users/ersin";
       shell       = "zsh";
-      hostname    = "Ersins-MacBook-Pro.local";  # System hostname for nix-darwin
+      hostname    = "Ersins-MacBook-Pro";  # System hostname for nix-darwin
       
       # Git-specific configurations
       githubUser  = "ebuckley";
