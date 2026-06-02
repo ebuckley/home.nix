@@ -56,6 +56,10 @@ in
 
   fonts.fontconfig.enable = true;
 
+  home.file.".config/git/ignore-mws".text = ''
+    .envrc
+  '';
+
   home.packages = with pkgs; [
     # fonts
     nerd-fonts.fira-code
@@ -117,13 +121,14 @@ in
 
   services.colima = {
     enable = true;
-    profiles = [{
-      name = "default";
-      settings = {
-        cpu = 4;
-        memory = 8;
+    profiles = {
+      default = {
+        settings = {
+          cpu = 4;
+          memory = 8;
+        };
       };
-    }];
+    };
   };
 
   tools = {

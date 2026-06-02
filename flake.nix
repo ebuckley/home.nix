@@ -51,7 +51,7 @@
             email = "ersin@madecurious.com";
             name = "Ersin Buckley";
           };
-          core = { autocrlf = "input"; };
+          core = { autocrlf = "input"; excludesFile = "~/.config/git/ignore-mws"; };
         };
         # Add more workspaces here as needed
         # "src/personal" = {
