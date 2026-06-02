@@ -29,15 +29,15 @@ in {
     home.packages = [ pkgs.dasel ];
 
     programs.bash.initExtra = mkIf cfg.enableBashIntegration ''
-      source ${pkgs.dasel}/share/bash-completion/completions/dasel.bash
+      source <(${pkgs.dasel}/bin/dasel completion bash)
     '';
 
     programs.zsh.initContent = mkIf cfg.enableZshIntegration ''
-      source ${pkgs.dasel}/share/zsh/site-functions/_dasel
+      source <(${pkgs.dasel}/bin/dasel completion zsh)
     '';
 
     programs.fish.shellInit = mkIf cfg.enableFishIntegration ''
-      source ${pkgs.dasel}/share/fish/vendor_completions.d/dasel.fish
+      ${pkgs.dasel}/bin/dasel completion fish | source
     '';
   };
 }

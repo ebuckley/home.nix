@@ -12,5 +12,6 @@
 
   home.packages = [
     pkgs.claude-code
+    pkgs.aws-vault
   ];
 }

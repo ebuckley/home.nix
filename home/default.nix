@@ -117,6 +117,13 @@ in
 
   services.colima = {
     enable = true;
+    profiles = [{
+      name = "default";
+      settings = {
+        cpu = 4;
+        memory = 8;
+      };
+    }];
   };
 
   tools = {
@@ -224,6 +231,7 @@ in
 
     shellAliases = {
       whereis = "function _whereis() { which \"$1\" | xargs realpath; }; _whereis";
+      mws-ca-login = "npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm --repo mws";
     };
 
     oh-my-zsh = {

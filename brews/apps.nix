@@ -7,6 +7,7 @@
       "jetbrains-toolbox"
       "shottr" # screenshot tool
       "ghostty"
+      "obsidian"
     ];
     brews = [
       "gh" # GitHub CLI
