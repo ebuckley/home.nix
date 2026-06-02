@@ -117,11 +117,6 @@ in
 
   services.colima = {
     enable = true;
-
-    settings = {
-      cpu = 4;
-      memory = 8;
-    };
   };
 
   tools = {

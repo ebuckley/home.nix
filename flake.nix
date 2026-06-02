@@ -39,7 +39,7 @@
       name        = "ersinbuckley";
       fullName    = "Ersin Buckley";
       email       = "ersin@madecurious";  # Replace with your actual email
-      home        = "/Users/ersin";
+      home        = "/Users/ersinbuckley";
       shell       = "zsh";
       hostname    = "Ersins-MacBook-Pro";  # System hostname for nix-darwin
       
