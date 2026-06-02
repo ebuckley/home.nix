@@ -115,10 +115,10 @@ in
     lf.enable = true;
   };
 
-   services.colima = {
+  services.colima = {
     enable = true;
 
-    config = {
+    settings = {
       cpu = 4;
       memory = 8;
     };
