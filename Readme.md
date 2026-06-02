@@ -26,7 +26,7 @@ This Readme is currently MacOS-centric.
 
 5. :warning: Work config ([home/work/default.nix](./home/work/default.nix)) requires some passwords to be found in `1Password`. Review the config and update if needed. 
 
-6. Add your changes to `git`:
+t st:q6. Add your changes to `git`:
    ```bash
     $ git add .
    ```
