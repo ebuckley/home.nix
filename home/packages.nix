@@ -57,6 +57,7 @@
     corepack
 
     awscli2
+    kubectl
 
     gh # GitHub CLI
   ];
