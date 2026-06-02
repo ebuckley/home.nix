@@ -56,5 +56,7 @@
     bun # JavaScript runtime & package manager
 
     awscli2
+
+    gh # GitHub CLI
   ];
 }
