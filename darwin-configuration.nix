@@ -47,6 +47,7 @@ in
 
     global.brewfile = true;
     onActivation.cleanup = "zap";
+    onActivation.extraFlags = [ "--force" ];
   };
 
   nix = {

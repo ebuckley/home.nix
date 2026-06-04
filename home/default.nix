@@ -232,6 +232,7 @@ in
     shellAliases = {
       whereis = "function _whereis() { which \"$1\" | xargs realpath; }; _whereis";
       mws-ca-login = "npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn";
+      playwright-cli = "npx @playwright/cli@latest";
     };
 
     oh-my-zsh = {
