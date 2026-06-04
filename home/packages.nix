@@ -60,5 +60,7 @@
     kubectl
 
     gh # GitHub CLI
+    postgresql #postgres for the psql
+    helm
   ];
 }
