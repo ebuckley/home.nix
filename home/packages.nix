@@ -28,6 +28,7 @@
     docker-credential-helpers
     lazydocker
     dive # docker images exploration, https://github.com/wagoodman/dive
+    colima
 
     duf # better df
     gdu # better du
@@ -61,6 +62,5 @@
 
     gh # GitHub CLI
     postgresql #postgres for the psql
-    helm
   ];
 }

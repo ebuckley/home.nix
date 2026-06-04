@@ -120,17 +120,6 @@ in
     lf.enable = true;
   };
 
-  services.colima = {
-    enable = true;
-    profiles = {
-      default = {
-        settings = {
-          cpu = 4;
-          memory = 8;
-        };
-      };
-    };
-  };
 
   tools = {
     aws.enable = false;
@@ -168,6 +157,11 @@ in
       c.disabled = true;
       package.disabled = true;
       nodejs.disabled = true;
+
+      kubernetes = {
+        disabled = false;
+        format = "[$symbol$context( \\($namespace\\))]($style) ";
+      };
 
       directory = {
         style = "fg:31";
