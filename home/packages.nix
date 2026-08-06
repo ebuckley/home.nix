@@ -62,5 +62,7 @@
 
     gh # GitHub CLI
     postgresql #postgres for the psql
+
+    herdr # from the herdr flake input, see overlays/herdr.nix
   ];
 }

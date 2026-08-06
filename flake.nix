@@ -12,9 +12,13 @@
 
     devenv.url = "github:cachix/devenv/v1.8";
     devenv.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Pinned to a tagged release; deliberately does NOT follow nixpkgs so we
+    # build exactly what upstream tested (and can hit their binary cache).
+    herdr.url = "github:herdrdev/herdr/v0.8.0";
   };
 
-  outputs = inputs@{ self, nix-darwin, home-manager, nixpkgs, devenv }: 
+  outputs = inputs@{ self, nix-darwin, home-manager, nixpkgs, devenv, ... }:
   let
     # Import modules lib for overlay discovery
     modules = import ./lib/modules.nix { lib = nixpkgs.lib; };
