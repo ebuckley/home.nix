@@ -4,6 +4,9 @@ let
 in
 {
   documentation.enable = false;
+  # The uninstaller evaluates a default config that builds the HTML manual,
+  # which fails against our pinned nixpkgs (nixos-render-docs --sidebar-depth).
+  system.tools.darwin-uninstaller.enable = false;
   nixpkgs.hostPlatform = pkgs.system;
   system.primaryUser = user.name;
 
