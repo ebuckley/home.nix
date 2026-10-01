@@ -42,7 +42,8 @@ in
   # paths it should manage.
   home = {
     sessionVariables = {
-      EDITOR = "vim";
+      EDITOR = "nvim";
+      VISUAL = "nvim";
     };
 
     sessionPath = [
@@ -75,7 +76,7 @@ in
     jq.enable = true;
     htop.enable = true;
     bottom.enable = true;
-    vim.enable = true;
+    # vim is gone - nvim replaces it, and the vim/vi aliases below point at it.
 
     broot.enable = true; # better tree
 
@@ -230,6 +231,8 @@ in
     '';
 
     shellAliases = {
+      vim = "nvim";
+      vi = "nvim";
       whereis = "function _whereis() { which \"$1\" | xargs realpath; }; _whereis";
       mws-ca-login = "npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --npm --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn --repo mws && npx -y mediasuitenz/msaf-code-artifact login --profile mediasuite --yarn";
       playwright-cli = "npx @playwright/cli@latest";

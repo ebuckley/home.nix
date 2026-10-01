@@ -55,13 +55,24 @@
     yt-dlp
 
     bun # JavaScript runtime & package manager
-    corepack
+    # corepack comes bundled with nodejs_22 below - adding the standalone
+    # package too makes buildEnv conflict on bin/corepack
 
     awscli2
     kubectl
 
     gh # GitHub CLI
     postgresql #postgres for the psql
+
+    # neovim + LazyVim runtime deps.
+    # The config itself lives in ~/.config/nvim as a plain git clone of the
+    # LazyVim starter - LazyVim owns lazy-lock.json, so nix stays out of it.
+    neovim
+    nodejs_22 # required by several LSP servers LazyVim installs
+    unzip # mason.nvim unpacks its downloads with this
+    tree-sitter
+    lua-language-server
+    stylua # lua formatter LazyVim's lang.lua extra expects
 
     herdr # from the herdr flake input, see overlays/herdr.nix
   ];
