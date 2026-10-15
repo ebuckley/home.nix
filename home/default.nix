@@ -47,6 +47,7 @@ in
     };
 
     sessionPath = [
+      "/opt/homebrew/bin" # Homebrew-installed CLIs (e.g. circleci)
     ];
 
     keyboard = {
