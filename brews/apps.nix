@@ -8,6 +8,7 @@
       "shottr" # screenshot tool
       "ghostty"
       "obsidian"
+      "sonarqube-cli" # SonarQube CLI
     ];
     brews = [
       "gh" # GitHub CLI
