@@ -63,7 +63,7 @@ At the machine itself (one time only):
    ```
 3. Run `gh auth login` and sign in to Chrome or anything else that needs a GUI.
 
-After that, `ssh ersinbuckley@ersins-devbox.local` (or `mosh`). Password logins are disabled: add the public key of each machine you connect from to [hosts/devbox/authorized_keys](./hosts/devbox/authorized_keys) **before** switching, or you will lock yourself out.
+After that, `ssh mcadmin@ersins-devbox.local` (or `mosh`). Password logins are disabled: add the public key of each machine you connect from to [hosts/devbox/authorized_keys](./hosts/devbox/authorized_keys) **before** switching, or you will lock yourself out.
 
 ## Updating the configuration
 

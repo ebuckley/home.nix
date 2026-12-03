@@ -36,7 +36,8 @@
     # Auto-discover all overlays from the overlays directory
     overlays = [ inputsOverlay ] ++ (modules.discoverOverlays ./overlays);
     
-    # User configuration - define your user details here
+    # User configuration - define your user details here.
+    # A host can override fields (e.g. its macOS account name) via `userOverrides`.
     user = {
       name        = "ersinbuckley";
       fullName    = "Ersin Buckley";
@@ -70,17 +71,22 @@
       # Daily driver
       "Ersins-MacBook-Pro" = { module = ./hosts/macbook-pro.nix; };
 
-      # Spare MacBook, headless, used over SSH
-      "ersins-devbox" = { module = ./hosts/devbox; };
+      # Spare MacBook, headless, used over SSH. Its macOS account is mcadmin;
+      # git identity (fullName, email, githubUser) stays the same.
+      "ersins-devbox" = {
+        module = ./hosts/devbox;
+        userOverrides = { name = "mcadmin"; home = "/Users/mcadmin"; };
+      };
     };
 
-    mkHost = hostname: { module, system ? "aarch64-darwin" }:
+    mkHost = hostname: { module, system ? "aarch64-darwin", userOverrides ? { } }:
+      let user' = user // userOverrides; in
       nix-darwin.lib.darwinSystem {
         pkgs = import nixpkgs {
           inherit system overlays;
           config.allowUnfree = true;
         };
-        specialArgs = { inherit inputs user hostname; };
+        specialArgs = { inherit inputs hostname; user = user'; };
 
         modules = [
           ./darwin-configuration.nix
@@ -90,8 +96,8 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.users.${user.name} = ./home;
-            home-manager.extraSpecialArgs = { inherit inputs user hostname; };
+            home-manager.users.${user'.name} = ./home;
+            home-manager.extraSpecialArgs = { inherit inputs hostname; user = user'; };
           }
         ];
       };
