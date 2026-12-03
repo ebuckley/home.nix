@@ -16,6 +16,11 @@
     # Pinned to a tagged release; deliberately does NOT follow nixpkgs so we
     # build exactly what upstream tested (and can hit their binary cache).
     herdr.url = "github:herdrdev/herdr/v0.8.0";
+
+    # Rex CLI + server, prebuilt. Preview channel, same as the Rex app on the
+    # laptop. flake.lock pins the exact release; `nix flake update rex` moves it.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs@{ self, nix-darwin, home-manager, nixpkgs, devenv, ... }:
@@ -31,13 +36,6 @@
     # Auto-discover all overlays from the overlays directory
     overlays = [ inputsOverlay ] ++ (modules.discoverOverlays ./overlays);
     
-    # Apply overlays to create a customized pkgs
-    pkgs = import nixpkgs {
-      system = "aarch64-darwin";
-      inherit overlays;
-      config.allowUnfree = true;
-    };
-    
     # User configuration - define your user details here
     user = {
       name        = "ersinbuckley";
@@ -45,7 +43,6 @@
       email       = "ersin@madecurious";  # Replace with your actual email
       home        = "/Users/ersinbuckley";
       shell       = "zsh";
-      hostname    = "Ersins-MacBook-Pro";  # System hostname for nix-darwin
       
       # Git-specific configurations
       githubUser  = "ebuckley";
@@ -66,24 +63,40 @@
         # };
       };
     };
+
+    # One entry per machine. The name must match the machine's hostname for a
+    # plain `darwin-rebuild switch --flake .`; otherwise pass `--flake .#<name>`.
+    hosts = {
+      # Daily driver
+      "Ersins-MacBook-Pro" = { module = ./hosts/macbook-pro.nix; };
+
+      # Spare MacBook, headless, used over SSH
+      "ersins-devbox" = { module = ./hosts/devbox; };
+    };
+
+    mkHost = hostname: { module, system ? "aarch64-darwin" }:
+      nix-darwin.lib.darwinSystem {
+        pkgs = import nixpkgs {
+          inherit system overlays;
+          config.allowUnfree = true;
+        };
+        specialArgs = { inherit inputs user hostname; };
+
+        modules = [
+          ./darwin-configuration.nix
+          module
+          home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
+            home-manager.users.${user.name} = ./home;
+            home-manager.extraSpecialArgs = { inherit inputs user hostname; };
+          }
+        ];
+      };
   in
   {
-    darwinConfigurations.${user.hostname} = nix-darwin.lib.darwinSystem {
-      inherit pkgs;
-      specialArgs = { inherit inputs user; };
-
-
-      modules = [
-        ./darwin-configuration.nix
-        home-manager.darwinModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "backup";
-          home-manager.users.${user.name} = ./home;
-          home-manager.extraSpecialArgs = { inherit inputs user; };
-        }
-      ];
-    };
+    darwinConfigurations = nixpkgs.lib.mapAttrs mkHost hosts;
   };
 }

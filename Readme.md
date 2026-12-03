@@ -45,6 +45,26 @@ After your first successfful switch, you should be able to use just
 $ sudo darwin-rebuild switch --flake .
 ```
 
+## Machines
+
+Each machine is an entry in `hosts` in [flake.nix](./flake.nix), with its own module under [hosts/](./hosts):
+
+- `Ersins-MacBook-Pro`: daily driver.
+- `ersins-devbox`: spare MacBook, left plugged in and used over SSH ([hosts/devbox](./hosts/devbox/default.nix)).
+
+### Setting up the dev box
+
+At the machine itself (one time only):
+
+1. Follow steps 1–3 above.
+2. First switch, naming the host (this also sets the hostname):
+   ```bash
+   $ sudo nix run --extra-experimental-features 'nix-command flakes' nix-darwin/master#darwin-rebuild -- switch --flake .#ersins-devbox
+   ```
+3. Run `gh auth login` and sign in to Chrome or anything else that needs a GUI.
+
+After that, `ssh ersinbuckley@ersins-devbox.local` (or `mosh`). Password logins are disabled: add the public key of each machine you connect from to [hosts/devbox/authorized_keys](./hosts/devbox/authorized_keys) **before** switching, or you will lock yourself out.
+
 ## Updating the configuration
 
 Make changes to the configuration files and add them to `git`.

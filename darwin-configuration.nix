@@ -57,11 +57,8 @@ in
     # package = pkgs.nix;
     package = pkgs.nixVersions.latest;
 
+    # max-jobs / cores are per machine: see hosts/
     settings = {
-      max-jobs = 12;
-
-      # $ sysctl -n hw.ncpu
-      cores = 12;
       substituters = [
         "https://cache.nixos.org/"
         "https://nix-tools.cachix.org"
