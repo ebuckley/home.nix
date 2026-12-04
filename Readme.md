@@ -65,6 +65,43 @@ At the machine itself (one time only):
 
 After that, `ssh mcadmin@ersins-devbox.local` (or `mosh`). Password logins are disabled: add the public key of each machine you connect from to [hosts/devbox/authorized_keys](./hosts/devbox/authorized_keys) **before** switching, or you will lock yourself out.
 
+### Updating the dev box over SSH
+
+Push your changes from the laptop, then:
+
+```bash
+$ ssh mcadmin@ersins-devbox.local
+$ cd ~/.nixpkgs && git pull && sudo darwin-rebuild switch --flake .
+```
+
+The hostname is set by the first switch, so plain `--flake .` picks the right host from then on.
+
+### Letting another machine SSH in
+
+1. Add its public key (`cat ~/.ssh/id_ed25519.pub` on that machine) as a new line in [hosts/devbox/authorized_keys](./hosts/devbox/authorized_keys), and push.
+2. From a machine that can already log in, update the dev box as above.
+
+Removing a line and switching revokes that key.
+
+### After a reboot
+
+- With FileVault on, the dev box waits at the unlock screen until someone unlocks it, so SSH won't connect yet. For planned reboots, use `sudo fdesetup authrestart`, which unlocks the next boot automatically.
+- The Rex server isn't running until a `rex` command starts it. Running any `rex` command over SSH starts it.
+
+### Adding another machine
+
+1. Add an entry to `hosts` in [flake.nix](./flake.nix) and give it a module under [hosts/](./hosts).
+2. If its macOS account isn't `ersinbuckley`, set `userOverrides`, as `ersins-devbox` does:
+   ```nix
+   "my-host" = {
+     module = ./hosts/my-host.nix;
+     userOverrides = { name = "someuser"; home = "/Users/someuser"; };
+   };
+   ```
+   Git name and email stay the same unless you override them too.
+3. On Intel Macs, add `system = "x86_64-darwin";` to the entry.
+4. First switch: `--flake .#my-host`.
+
 ## Updating the configuration
 
 Make changes to the configuration files and add them to `git`.
